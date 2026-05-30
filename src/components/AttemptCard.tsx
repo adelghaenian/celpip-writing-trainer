@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
 import type { Attempt } from '../lib/storage';
+import { TASK_LABEL } from '../lib/storage';
 import { formatDate, formatDuration } from '../lib/format';
-
-const TASK_LABEL: Record<Attempt['taskType'], string> = {
-  task1: 'Task 1 — Email',
-  task2: 'Task 2 — Survey',
-};
 
 export default function AttemptCard({ attempt }: { attempt: Attempt }) {
   const preview = attempt.content.slice(0, 140).replace(/\s+/g, ' ').trim();
+  const promptPreview = attempt.promptText
+    .slice(0, 100)
+    .replace(/\s+/g, ' ')
+    .trim();
   return (
     <Link
       to={`/dashboard/${attempt.id}`}
@@ -22,7 +22,9 @@ export default function AttemptCard({ attempt }: { attempt: Attempt }) {
           {formatDate(attempt.createdAt)}
         </span>
       </div>
-      <p className="text-celpipNavy font-semibold mb-1">{attempt.promptTitle}</p>
+      <p className="text-celpipNavy font-semibold mb-1 line-clamp-1">
+        {promptPreview || <em className="text-gray-400">Lorem ipsum prompt</em>}
+      </p>
       <p className="text-gray-600 text-sm mb-3 line-clamp-2">
         {preview || <em className="text-gray-400">No content written.</em>}
       </p>

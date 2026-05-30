@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import NavBar from '../components/NavBar';
-import { deleteAttempt, getAttempt, updateNotes } from '../lib/storage';
+import {
+  deleteAttempt,
+  getAttempt,
+  updateNotes,
+  TASK_LABEL,
+} from '../lib/storage';
 import type { Attempt } from '../lib/storage';
-import { getPrompt } from '../data/prompts';
 import { formatDate, formatDuration } from '../lib/format';
 
 export default function AttemptDetail() {
@@ -35,8 +39,6 @@ export default function AttemptDetail() {
     );
   }
 
-  const prompt = getPrompt(attempt.promptId);
-
   const onSaveNotes = () => {
     updateNotes(attempt.id, notes);
     setAttempt({ ...attempt, notes });
@@ -67,25 +69,13 @@ export default function AttemptDetail() {
 
         <div className="bg-white border border-gray-200 rounded p-5">
           <p className="text-xs text-celpipBlue font-semibold uppercase tracking-wide mb-1">
-            {attempt.taskType === 'task1' ? 'Task 1 — Email' : 'Task 2 — Survey'}
+            {TASK_LABEL[attempt.taskType]}
           </p>
-          <h1 className="text-xl font-bold text-celpipNavy mb-3">
-            {attempt.promptTitle}
-          </h1>
-          {prompt?.taskType === 'task1' ? (
-            <p className="text-gray-700 mb-3">{prompt.scenario}</p>
-          ) : prompt ? (
-            <div className="text-gray-700 mb-3 space-y-1">
-              <p className="font-medium text-celpipNavy">{prompt.question}</p>
-              <p>
-                <span className="font-semibold">A:</span> {prompt.optionA}
-              </p>
-              <p>
-                <span className="font-semibold">B:</span> {prompt.optionB}
-              </p>
-            </div>
-          ) : null}
-          <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+          <h1 className="text-xl font-bold text-celpipNavy mb-3">Prompt</h1>
+          <pre className="whitespace-pre-wrap font-sans text-gray-700 leading-relaxed mb-4">
+            {attempt.promptText}
+          </pre>
+          <div className="flex flex-wrap gap-4 text-sm text-gray-600 border-t border-gray-200 pt-3">
             <span>Saved: <strong>{formatDate(attempt.createdAt)}</strong></span>
             <span>Words: <strong>{attempt.wordCount}</strong></span>
             <span>Duration: <strong>{formatDuration(attempt.durationSec)}</strong></span>
@@ -118,6 +108,7 @@ export default function AttemptDetail() {
             onChange={(e) => setNotes(e.target.value)}
             onBlur={onSaveNotes}
             spellCheck
+            lang="en"
             placeholder="What worked? What would you improve next time?"
             className="w-full min-h-[140px] border border-gray-300 rounded p-3 focus:outline-none focus:ring-2 focus:ring-celpipBlue"
           />

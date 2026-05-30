@@ -1,40 +1,47 @@
-import type { Prompt } from '../data/prompts';
 import InfoIcon from './InfoIcon';
+import type { TaskType } from '../lib/storage';
 
-export default function PromptPanel({ prompt }: { prompt: Prompt }) {
-  const isTask1 = prompt.taskType === 'task1';
+type Props = {
+  taskType: TaskType;
+  value: string;
+  onChange: (v: string) => void;
+  disabled?: boolean;
+};
+
+export default function PromptPanel({
+  taskType,
+  value,
+  onChange,
+  disabled,
+}: Props) {
+  const isTask1 = taskType === 'task1';
   return (
-    <div className="bg-white p-8 border-r border-gray-200 overflow-y-auto">
-      <h2 className="text-celpipNavy text-base font-semibold flex items-center mb-4">
+    <div className="bg-white p-8 border-r border-gray-200 overflow-y-auto flex flex-col">
+      <h2 className="text-celpipNavy text-base font-semibold flex items-center mb-3">
         <InfoIcon />
         {isTask1
           ? 'Read the following information.'
-          : 'Read the survey question and choose one option.'}
+          : 'Read the survey question.'}
       </h2>
 
-      {isTask1 ? (
-        <p className="text-gray-700 leading-relaxed mb-6">{prompt.scenario}</p>
-      ) : (
-        <div className="text-gray-700 leading-relaxed mb-6 space-y-3">
-          <p className="text-celpipNavy font-medium">{prompt.question}</p>
-          <p>
-            <span className="font-semibold">Option A:</span> {prompt.optionA}
-          </p>
-          <p>
-            <span className="font-semibold">Option B:</span> {prompt.optionB}
-          </p>
-        </div>
-      )}
+      <p className="text-gray-500 text-sm mb-2">
+        Paste a CELPIP prompt here, type your own, or leave empty — lorem ipsum
+        will be saved as the prompt.
+      </p>
 
-      <button
-        type="button"
-        onClick={() =>
-          alert('Sample responses are not included in this trainer.')
+      <textarea
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        disabled={disabled}
+        spellCheck={false}
+        lang="en"
+        className="flex-1 min-h-[260px] border border-gray-300 rounded p-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-celpipBlue resize-y disabled:bg-gray-100 disabled:cursor-not-allowed"
+        placeholder={
+          isTask1
+            ? 'e.g. You had applied for a new credit card... Write an email to the bank manager.'
+            : 'e.g. Your city is debating remote work... Option A: ... Option B: ...'
         }
-        className="block w-full border border-celpipRed text-celpipRed font-semibold py-3 px-4 hover:bg-red-50 transition-colors"
-      >
-        Click here to view sample responses.
-      </button>
+      />
     </div>
   );
 }

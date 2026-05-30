@@ -7,10 +7,10 @@ Each attempt runs with the real exam constraints — a countdown timer, live wor
 ## Features
 
 - **Two task types**: Task 1 (~27 min email) and Task 2 (~26 min survey opinion).
-- **8 prompts per task** for daily variety without immediate repeats.
-- **Live timer**: counts down in `M:SS`, auto-submits on expiry and locks the editor.
+- **Bring your own prompt**: paste any CELPIP prompt into the left panel, or leave it empty and the saved attempt falls back to lorem ipsum.
+- **Live timer**: counts down by the minute, auto-submits on expiry and locks the editor.
 - **Word count**: live tally as you type.
-- **Spell check**: native browser red-underline (no extra service needed).
+- **Library spell-check**: `nspell` + the `dictionary-en` Hunspell dictionary highlights misspellings (with up to 4 suggestions each) in a panel under the textarea. Browser native spell-check is also enabled.
 - **Local storage**: attempts persist in `localStorage` (`celpip:attempts:v1`).
 - **Dashboard**: list of past attempts with task type, word count, duration, timeout flag, and a notes field for self-review.
 
@@ -43,13 +43,12 @@ Attempts are stored as a JSON array under the key `celpip:attempts:v1`:
 type Attempt = {
   id: string;
   taskType: 'task1' | 'task2';
-  promptId: string;
-  promptTitle: string;
-  content: string;
+  promptText: string;   // what you pasted, or lorem ipsum if left empty
+  content: string;      // your response
   wordCount: number;
   durationSec: number;
   timedOut: boolean;
-  createdAt: string; // ISO
+  createdAt: string;    // ISO
   notes: string;
 };
 ```
@@ -58,5 +57,6 @@ Because storage is per-browser, attempts do not sync across devices. To wipe eve
 
 ## Notes
 
-- Sample-response viewer is intentionally a stub; this trainer focuses on writing practice, not exemplar reading.
+- The trainer ships no preset prompts on purpose — you bring the prompt and the empty-prompt path falls back to lorem ipsum so a blank session still saves cleanly.
+- Dictionary files (`en.aff` / `en.dic`) are copied into `public/dict/` by a `postinstall` script so the dev server and the built bundle can both fetch them at runtime.
 - There is no AI grading. The goal is timed self-practice plus a place to take notes on what to improve next time.

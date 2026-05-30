@@ -1,4 +1,4 @@
-import { formatClock } from '../lib/format';
+import { formatMinutes } from '../lib/format';
 
 type Props = {
   title: string;
@@ -29,7 +29,7 @@ export default function Header({
                 : 'font-bold text-celpipNavy'
             }
           >
-            {formatClock(remainingSec)}
+            {formatMinutes(remainingSec)}
           </span>
         </span>
         <button

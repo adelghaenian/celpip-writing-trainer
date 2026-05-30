@@ -8,7 +8,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/practice/:taskId/:promptId" element={<Practice />} />
+      <Route path="/practice/:taskType" element={<Practice />} />
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/dashboard/:attemptId" element={<AttemptDetail />} />
       <Route path="*" element={<Navigate to="/" replace />} />
