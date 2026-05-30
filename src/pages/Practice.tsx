@@ -4,7 +4,6 @@ import Header from '../components/Header';
 import PromptPanel from '../components/PromptPanel';
 import WritingPanel from '../components/WritingPanel';
 import { useCountdown } from '../hooks/useCountdown';
-import { useSpellChecker } from '../hooks/useSpellChecker';
 import { countWords } from '../lib/wordCount';
 import {
   LOREM_PROMPT_TASK1,
@@ -36,8 +35,6 @@ export default function Practice() {
 
   const durationSec = TASK_DURATION_MIN[taskType] * 60;
   const wordCount = useMemo(() => countWords(content), [content]);
-  const { misspelled, ready: spellReady, loading: spellLoading } =
-    useSpellChecker(content);
 
   const remainingRef = useRef(durationSec);
 
@@ -97,9 +94,6 @@ export default function Practice() {
           onChange={setContent}
           wordCount={wordCount}
           disabled={submitted}
-          misspelled={misspelled}
-          spellReady={spellReady}
-          spellLoading={spellLoading}
         />
       </div>
       <div className="bg-gray-200 px-6 py-3 border-t border-gray-300 h-12" />

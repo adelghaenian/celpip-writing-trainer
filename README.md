@@ -10,7 +10,7 @@ Each attempt runs with the real exam constraints — a countdown timer, live wor
 - **Bring your own prompt**: paste any CELPIP prompt into the left panel, or leave it empty and the saved attempt falls back to lorem ipsum.
 - **Live timer**: counts down by the minute, auto-submits on expiry and locks the editor.
 - **Word count**: live tally as you type.
-- **Library spell-check**: `nspell` + the `dictionary-en` Hunspell dictionary highlights misspellings (with up to 4 suggestions each) in a panel under the textarea. Browser native spell-check is also enabled.
+- **Spell-check**: native browser red-underline (Chrome, Edge, Firefox handle this out of the box).
 - **Local storage**: attempts persist in `localStorage` (`celpip:attempts:v1`).
 - **Dashboard**: list of past attempts with task type, word count, duration, timeout flag, and a notes field for self-review.
 
@@ -58,5 +58,4 @@ Because storage is per-browser, attempts do not sync across devices. To wipe eve
 ## Notes
 
 - The trainer ships no preset prompts on purpose — you bring the prompt and the empty-prompt path falls back to lorem ipsum so a blank session still saves cleanly.
-- Dictionary files (`en.aff` / `en.dic`) are copied into `public/dict/` by a `postinstall` script so the dev server and the built bundle can both fetch them at runtime.
 - There is no AI grading. The goal is timed self-practice plus a place to take notes on what to improve next time.

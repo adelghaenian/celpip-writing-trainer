@@ -1,15 +1,10 @@
 import InfoIcon from './InfoIcon';
-import SpellCheckPanel from './SpellCheckPanel';
-import type { Misspelling } from '../hooks/useSpellChecker';
 
 type Props = {
   value: string;
   onChange: (v: string) => void;
   wordCount: number;
   disabled?: boolean;
-  misspelled: Misspelling[];
-  spellReady: boolean;
-  spellLoading: boolean;
 };
 
 export default function WritingPanel({
@@ -17,9 +12,6 @@ export default function WritingPanel({
   onChange,
   wordCount,
   disabled,
-  misspelled,
-  spellReady,
-  spellLoading,
 }: Props) {
   return (
     <div className="bg-white p-8 overflow-y-auto flex flex-col">
@@ -41,12 +33,6 @@ export default function WritingPanel({
       />
 
       <p className="text-celpipNavy font-semibold mt-3">Words: {wordCount}</p>
-
-      <SpellCheckPanel
-        misspelled={misspelled}
-        ready={spellReady}
-        loading={spellLoading}
-      />
 
       <p className="text-celpipNavy text-sm mt-4">
         *NOTE: Saved locally on Submit or when the timer runs out.
